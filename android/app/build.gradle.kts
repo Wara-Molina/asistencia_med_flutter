@@ -9,15 +9,28 @@ plugins {
 
 android {
 
-    namespace = "com.tuapp.asistencia_med_new"
+    namespace = "com.example.asistencia_med"
 
-    compileSdk = 34
+    compileSdk = 36
 
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "29.0.14033849"
 
-    // ─────────────────────────────────────
+    defaultConfig {
+
+        applicationId = "com.example.asistencia_med"
+
+        minSdk = flutter.minSdkVersion
+
+        targetSdk = 36
+
+        versionCode = 1
+
+        versionName = "1.0"
+
+        multiDexEnabled = true
+    }
+
     // JAVA
-    // ─────────────────────────────────────
 
     compileOptions {
 
@@ -30,75 +43,22 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
+    // KOTLIN
+
     kotlinOptions {
 
         jvmTarget = "17"
     }
 
-    // ─────────────────────────────────────
-    // DEFAULT CONFIG
-    // ─────────────────────────────────────
-
-    defaultConfig {
-
-        applicationId =
-            "com.tuapp.asistencia_med_new"
-
-        minSdk = 24
-
-        targetSdk = 34
-
-        versionCode =
-            flutter.versionCode
-
-        versionName =
-            flutter.versionName
-
-        multiDexEnabled = true
-    }
-
-    // ─────────────────────────────────────
-    // BUILD TYPES
-    // ─────────────────────────────────────
-
     buildTypes {
 
         release {
 
-            isMinifyEnabled = false
-
-            isShrinkResources = false
-
             signingConfig =
-                signingConfigs.getByName("debug")
+                signingConfigs.getByName(
+                    "debug"
+                )
         }
-
-        debug {
-
-            isDebuggable = true
-        }
-    }
-
-    // ─────────────────────────────────────
-    // PACKAGING
-    // ─────────────────────────────────────
-
-    packaging {
-
-        resources {
-
-            excludes +=
-                "/META-INF/{AL2.0,LGPL2.1}"
-        }
-    }
-
-    // ─────────────────────────────────────
-    // FLUTTER BACKGROUND SERVICE
-    // ─────────────────────────────────────
-
-    lint {
-
-        disable += "Instantiatable"
     }
 }
 
@@ -109,17 +69,9 @@ flutter {
 
 dependencies {
 
-    // ─────────────────────────────────────
-    // MULTIDEX
-    // ─────────────────────────────────────
-
     implementation(
         "androidx.multidex:multidex:2.0.1"
     )
-
-    // ─────────────────────────────────────
-    // DESUGARING
-    // ─────────────────────────────────────
 
     coreLibraryDesugaring(
         "com.android.tools:desugar_jdk_libs:2.0.4"

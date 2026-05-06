@@ -1,5 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-<!-- android/app/src/main -->
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- ───────────────────────────────────── -->
     <!-- INTERNET -->
     <!-- ───────────────────────────────────── -->
@@ -124,10 +125,11 @@
         <!-- FLUTTER BACKGROUND SERVICE -->
         <!-- ───────────────────────────────── -->
 
-        <service
-            android:name="id.flutter.flutter_background_service.BackgroundService"
-            android:foregroundServiceType="location"
-            android:exported="false" />
+<service
+    android:name="id.flutter.flutter_background_service.BackgroundService"
+    android:foregroundServiceType="location"
+    android:exported="true"
+    tools:replace="android:exported"/>
 
         <!-- ───────────────────────────────── -->
         <!-- AUTO START ON BOOT -->

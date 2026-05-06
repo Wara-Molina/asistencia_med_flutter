@@ -440,125 +440,388 @@ class _MarcarScreenState
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+@override
+Widget build(BuildContext context) {
 
-    final ubicacion =
-        ref.watch(ubicacionProvider);
+  final ubicacion =
+      ref.watch(ubicacionProvider);
 
-    final asistencia =
-        ref.watch(asistenciaProvider);
+  final asistencia =
+      ref.watch(asistenciaProvider);
 
-    final auth =
-        ref.watch(authProvider);
+  final auth =
+      ref.watch(authProvider);
 
-    final cargando =
-        asistencia.estado ==
-        AsistenciaEstado.cargando;
+  final cargando =
+      asistencia.estado ==
+      AsistenciaEstado.cargando;
 
-    final dentro =
-        ubicacion.dentroPerimetro;
+  final dentro =
+      ubicacion.dentroPerimetro;
 
-    final sesionActiva =
-        asistencia.tieneSesionActiva;
+  final sesionActiva =
+      asistencia.tieneSesionActiva;
 
-    return Scaffold(
+  return Scaffold(
 
-      backgroundColor:
-          AppColors.background,
+backgroundColor:
+    const Color.fromARGB(255, 156, 168, 181),
 
-      body: Center(
+    body: Column(
 
-        child: Padding(
+      children: [
+
+        // ─────────────────────────────────────
+        // HEADER
+        // ─────────────────────────────────────
+
+        Container(
 
           padding:
-              const EdgeInsets.all(24),
+              const EdgeInsets.fromLTRB(
+            24,
+            20,
+            24,
+            32,
+          ),
 
-          child: Column(
+          decoration: const BoxDecoration(
 
-            mainAxisAlignment:
-                MainAxisAlignment.center,
+            gradient: LinearGradient(
 
-            children: [
+              colors: [
 
-              Text(
+                Color(0xFF0F172A),
 
-                auth.user?.name ?? '',
+                Color(0xFF1E3A8A),
+              ],
 
-                style: const TextStyle(
+              begin: Alignment.topLeft,
 
-                  fontSize: 22,
+              end: Alignment.bottomRight,
+            ),
 
-                  fontWeight:
-                      FontWeight.bold,
-                ),
-              ),
+            borderRadius:
+                BorderRadius.only(
 
-              const SizedBox(height: 20),
+              bottomLeft:
+                  Radius.circular(28),
 
-              Text(
+              bottomRight:
+                  Radius.circular(28),
+            ),
+          ),
 
-                dentro
-                    ? 'Dentro del perímetro'
-                    : 'Fuera del perímetro',
+          child: SafeArea(
 
-                style: TextStyle(
+            bottom: false,
 
-                  color:
+            child: Row(
 
-                      dentro
-                          ? AppColors.success
-                          : AppColors.error,
+              children: [
 
-                  fontSize: 18,
-                ),
-              ),
+                Container(
 
-              const SizedBox(height: 10),
+                  width: 60,
 
-              if (ubicacion.accuracy != null)
+                  height: 60,
 
-                Text(
+                  decoration: BoxDecoration(
 
-                  'Precisión: '
-                  '${ubicacion.accuracy!.toStringAsFixed(1)} m',
-                ),
+                    color:
+                        Colors.white.withOpacity(0.15),
 
-              const SizedBox(height: 40),
-
-              SizedBox(
-
-                width: double.infinity,
-
-                height: 60,
-
-                child: ElevatedButton(
-
-                  onPressed:
-
-                      cargando
-                          ? null
-                          : _onMarcarPressed,
-
-                  style:
-                      ElevatedButton.styleFrom(
-
-                    backgroundColor:
-
-                        sesionActiva
-                            ? AppColors.error
-                            : AppColors.primary500,
+                    borderRadius:
+                        BorderRadius.circular(18),
                   ),
 
-                  child:
+                  child: const Icon(
 
-                      cargando
+                    Icons.local_hospital_rounded,
 
-                          ? const CircularProgressIndicator(
+                    color: Colors.white,
+
+                    size: 30,
+                  ),
+                ),
+
+                const SizedBox(width: 16),
+
+                Expanded(
+
+                  child: Column(
+
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start,
+
+                    children: [
+
+                      Text(
+
+                        'Bienvenido',
+
+                        style: TextStyle(
+
+                          color:
+                              Colors.white.withOpacity(0.7),
+
+                          fontSize: 13,
+                        ),
+                      ),
+
+                      const SizedBox(height: 4),
+
+                      Text(
+
+                        auth.user?.name ?? '',
+
+                        style: const TextStyle(
+
+                          color: Colors.white,
+
+                          fontSize: 22,
+
+                          fontWeight:
+                              FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        // ─────────────────────────────────────
+        // BODY
+        // ─────────────────────────────────────
+
+        Expanded(
+
+          child: SingleChildScrollView(
+
+            padding:
+                const EdgeInsets.all(20),
+
+            child: Column(
+
+              children: [
+
+                // GPS CARD
+
+                Container(
+
+                  width: double.infinity,
+
+                  padding:
+                      const EdgeInsets.all(20),
+
+                  decoration: BoxDecoration(
+
+                    color: Colors.white,
+
+                    borderRadius:
+                        BorderRadius.circular(24),
+
+                    boxShadow: [
+
+                      BoxShadow(
+
+                        color:
+                            Colors.black.withOpacity(0.05),
+
+                        blurRadius: 18,
+
+                        offset:
+                            const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+
+                  child: Column(
+
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start,
+
+                    children: [
+
+                      Row(
+
+                        children: [
+
+                          Container(
+
+                            width: 14,
+
+                            height: 14,
+
+                            decoration: BoxDecoration(
+
+                              color:
+
+                                  dentro
+                                      ? AppColors.success
+                                      : AppColors.error,
+
+                              shape:
+                                  BoxShape.circle,
+                            ),
+                          ),
+
+                          const SizedBox(width: 10),
+
+                          Text(
+
+                            dentro
+                                ? 'Dentro del perímetro'
+                                : 'Fuera del perímetro',
+
+                            style: TextStyle(
+
+                              color:
+
+                                  dentro
+                                      ? AppColors.success
+                                      : AppColors.error,
+
+                              fontSize: 17,
+
+                              fontWeight:
+                                  FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      if (ubicacion.accuracy != null)
+
+                        Row(
+
+                          children: [
+
+                            const Icon(
+
+                              Icons.gps_fixed,
+
+                              color:
+                                  AppColors.primary500,
+                            ),
+
+                            const SizedBox(width: 10),
+
+                            Text(
+
+                              'Precisión GPS: '
+                              '${ubicacion.accuracy!.toStringAsFixed(1)} m',
+
+                              style: const TextStyle(
+
+                                fontSize: 15,
+
+                                color:
+                                    AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 28),
+
+                // BOTÓN PREMIUM
+
+                Container(
+
+                  width: double.infinity,
+
+                  decoration: BoxDecoration(
+
+                    gradient: LinearGradient(
+
+                      colors:
+
+                          sesionActiva
+
+                              ? [
+
+                                  const Color(0xFFDC2626),
+
+                                  const Color(0xFF991B1B),
+                                ]
+
+                              : [
+
+                                  const Color(0xFF2563EB),
+
+                                  const Color(0xFF1D4ED8),
+                                ],
+                    ),
+
+                    borderRadius:
+                        BorderRadius.circular(24),
+
+                    boxShadow: [
+
+                      BoxShadow(
+
+                        color:
+                            Colors.black.withOpacity(0.18),
+
+                        blurRadius: 18,
+
+                        offset:
+                            const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+
+                  child: Material(
+
+                    color: Colors.transparent,
+
+                    child: InkWell(
+
+                      borderRadius:
+                          BorderRadius.circular(24),
+
+                      onTap:
+
+                          cargando
+                              ? null
+                              : _onMarcarPressed,
+
+                      child: Padding(
+
+                        padding:
+                            const EdgeInsets.symmetric(
+                          vertical: 26,
+                        ),
+
+                        child: Column(
+
+                          children: [
+
+                            Icon(
+
+                              sesionActiva
+
+                                  ? Icons.logout_rounded
+
+                                  : Icons.fingerprint_rounded,
+
                               color: Colors.white,
-                            )
 
-                          : Text(
+                              size: 48,
+                            ),
+
+                            const SizedBox(height: 14),
+
+                            Text(
 
                               sesionActiva
                                   ? 'MARCAR SALIDA'
@@ -568,18 +831,145 @@ class _MarcarScreenState
 
                                 color: Colors.white,
 
-                                fontSize: 18,
+                                fontSize: 19,
 
                                 fontWeight:
                                     FontWeight.bold,
                               ),
                             ),
+
+                            const SizedBox(height: 6),
+
+                            Text(
+
+                              sesionActiva
+                                  ? 'Finalizar monitoreo'
+                                  : 'Iniciar asistencia',
+
+                              style: TextStyle(
+
+                                color:
+                                    Colors.white.withOpacity(0.8),
+
+                                fontSize: 13,
+                              ),
+                            ),
+
+                            if (cargando) ...[
+
+                              const SizedBox(height: 18),
+
+                              const CircularProgressIndicator(
+                                color: Colors.white,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+
+                const SizedBox(height: 28),
+
+                // INFO CARD
+
+                Container(
+
+                  width: double.infinity,
+
+                  padding:
+                      const EdgeInsets.all(18),
+
+                  decoration: BoxDecoration(
+
+                    color: Colors.white,
+
+                    borderRadius:
+                        BorderRadius.circular(22),
+
+                    boxShadow: [
+
+                      BoxShadow(
+
+                        color:
+                            Colors.black.withOpacity(0.04),
+
+                        blurRadius: 14,
+
+                        offset:
+                            const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+
+                  child: Column(
+
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start,
+
+                    children: [
+
+                      const Text(
+
+                        'Monitoreo activo',
+
+                        style: TextStyle(
+
+                          fontSize: 17,
+
+                          fontWeight:
+                              FontWeight.bold,
+                        ),
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      Text(
+
+                        '• Verificación GPS cada 60 segundos',
+
+                        style: TextStyle(
+
+                          color:
+                              Colors.grey.shade700,
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Text(
+
+                        '• Funciona sin internet',
+
+                        style: TextStyle(
+
+                          color:
+                              Colors.grey.shade700,
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Text(
+
+                        '• Validación biométrica activa',
+
+                        style: TextStyle(
+
+                          color:
+                              Colors.grey.shade700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-  }
-}
+      ],
+    ),
+  );
+} 
+} 

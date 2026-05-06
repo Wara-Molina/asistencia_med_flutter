@@ -45,8 +45,15 @@ class _LoginScreenState
       body: Container(
        decoration:
             const BoxDecoration(
-          gradient:
-              AppColors.headerGradient,
+gradient: const LinearGradient(
+  colors: [
+    Color(0xFF0F172A),
+    Color(0xFF1E3A8A),
+    Color(0xFF2563EB),
+  ],
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+),
         ),
         child: SafeArea(
           child: Center(
@@ -60,25 +67,50 @@ class _LoginScreenState
                     MainAxisAlignment.center,
                 children: [
                   // Logo
-                  Container(
-                    width: 72, height: 72,
-                    decoration: BoxDecoration(
-                     color:
-                          Colors.white.withOpacity(0.1),
-                      borderRadius:
-                          BorderRadius.circular(20),
-                      border: Border.all(
-                        color:
-                            Colors.white.withOpacity(0.2),
-                      ),
-                    ),
-                    child: const Icon(
-                      Icons.school_rounded,
-                      color:
-                          AppColors.primary300,
-                      size: 36,
-                    ),
-                  ),
+           Container(
+  width: 95,
+  height: 95,
+
+  decoration: BoxDecoration(
+
+    borderRadius:
+        BorderRadius.circular(28),
+
+    gradient: const LinearGradient(
+
+      colors: [
+        Color(0xFF2563EB),
+        Color(0xFF1D4ED8),
+      ],
+    ),
+
+boxShadow: [
+
+  BoxShadow(
+
+    color:
+        Colors.black.withOpacity(0.05),
+
+    blurRadius: 10,
+
+    offset:
+        const Offset(0, 5),
+  ),
+],
+
+
+  ),
+
+  child: const Icon(
+
+    Icons.local_hospital_rounded,
+
+    color: Colors.white,
+
+    size: 50,
+  ),
+),
+                 
                   const SizedBox(height: 28),
                   const Text(
                     'AsistenciaMed',
@@ -178,49 +210,93 @@ class _LoginScreenState
                     const SizedBox(height: 16),
                   ],
                 // Botón login
-                  SizedBox(
-                    width: double.infinity,height: 54,
-                    child: ElevatedButton(
-                      onPressed:
-                          auth.isLoading
-                              ? null
-                              : _login,
-                      style:
-                          ElevatedButton.styleFrom(
-                        backgroundColor:
-                            Colors.white,
-                        foregroundColor:
-                            AppColors.primary700,
-                        elevation: 0,
-                        shape:
-                            RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(16),
-                        ),
-                      ),
-                      child:
-                          auth.isLoading
-                              ? const SizedBox(
-                                  width: 24,height: 24,
-                                  child:
-                                      CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color:
-                                        AppColors.primary700,
-                                  ),
-                                )
-                              : const Text(
-                                  'INICIAR SESIÓN',
-                                  style: TextStyle(
-                                    fontWeight:
-                                        FontWeight.w700,
-                                    fontSize: 15,
-                                  ),
-                                ),
+Container(
+
+  width: double.infinity,
+
+  height: 58,
+
+  decoration: BoxDecoration(
+
+    gradient: const LinearGradient(
+
+      colors: [
+
+        Color(0xFF2563EB),
+
+        Color(0xFF1D4ED8),
+      ],
+    ),
+
+    borderRadius:
+        BorderRadius.circular(18),
+
+    boxShadow: [
+
+      BoxShadow(
+
+        color:
+            Colors.black.withOpacity(0.15),
+
+        blurRadius: 18,
+
+        offset:
+            const Offset(0, 10),
+      ),
+    ],
+  ),
+
+  child: Material(
+
+    color: Colors.transparent,
+
+    child: InkWell(
+
+      borderRadius:
+          BorderRadius.circular(18),
+
+      onTap:
+
+          auth.isLoading
+              ? null
+              : _login,
+
+      child: Center(
+
+        child:
+
+            auth.isLoading
+
+                ? const CircularProgressIndicator(
+                    color: Colors.white,
+                  )
+
+                : const Text(
+
+                    'INICIAR SESIÓN',
+
+                    style: TextStyle(
+
+                      color: Colors.white,
+
+                      fontWeight:
+                          FontWeight.bold,
+
+                      fontSize: 16,
                     ),
                   ),
+      ),
+    ),
+  ),
+),
+              
+              
                 ],
               ),
+
+
+
+
             ),
           ),
         ),
@@ -240,7 +316,7 @@ class _LoginScreenState
     return Container(
       decoration: BoxDecoration(
         color:
-            Colors.white.withOpacity(0.1),
+           Colors.white.withOpacity(0.08),
         borderRadius:
             BorderRadius.circular(14),
         border: Border.all(
