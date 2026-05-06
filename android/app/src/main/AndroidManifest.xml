@@ -1,63 +1,180 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- android/app/src/main -->
+    <!-- ───────────────────────────────────── -->
+    <!-- INTERNET -->
+    <!-- ───────────────────────────────────── -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ───────────────────────────────────── -->
+    <!-- GPS -->
+    <!-- ───────────────────────────────────── -->
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Background location -->
+    <uses-permission
+        android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- ───────────────────────────────────── -->
+    <!-- FOREGROUND SERVICE -->
+    <!-- ───────────────────────────────────── -->
+
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
+    <!-- Android 13+ -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Wake lock -->
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Boot completed -->
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Ignore battery optimization -->
+    <uses-permission
+        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- ───────────────────────────────────── -->
+    <!-- BIOMETRÍA -->
+    <!-- ───────────────────────────────────── -->
+
+    <uses-permission
+        android:name="android.permission.USE_BIOMETRIC" />
+
+    <uses-permission
+        android:name="android.permission.USE_FINGERPRINT" />
+
+    <!-- ───────────────────────────────────── -->
+    <!-- APP -->
+    <!-- ───────────────────────────────────── -->
+
     <application
-        android:label="asistencia_med_new"
+
         android:name="${applicationName}"
+
+        android:label="AsistenciaMed"
+
         android:icon="@mipmap/ic_launcher"
+
         android:usesCleartextTraffic="true"
-        android:networkSecurityConfig="@xml/network_security_config">
+
+        android:networkSecurityConfig="@xml/network_security_config"
+
+        android:requestLegacyExternalStorage="true">
+
+        <!-- ───────────────────────────────── -->
+        <!-- MAIN ACTIVITY -->
+        <!-- ───────────────────────────────── -->
+
         <activity
-        android:usesCleartextTraffic="true"
+
             android:name=".MainActivity"
+
             android:exported="true"
+
             android:launchMode="singleTop"
-            android:taskAffinity=""
+
             android:theme="@style/LaunchTheme"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+
             android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize">
-            <!-- Specifies an Android theme to apply to this Activity as soon as
-                 the Android process has started. This theme is visible to the user
-                 while the Flutter UI initializes. After that, this theme continues
-                 to determine the Window background behind the Flutter UI. -->
+
+            android:windowSoftInputMode="adjustResize"
+
+            android:configChanges="
+                orientation|
+                keyboardHidden|
+                keyboard|
+                screenSize|
+                smallestScreenSize|
+                locale|
+                layoutDirection|
+                fontScale|
+                screenLayout|
+                density|
+                uiMode">
+
             <meta-data
-              android:name="io.flutter.embedding.android.NormalTheme"
-              android:resource="@style/NormalTheme"
-              />
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+
+                <action
+                    android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+
             </intent-filter>
         </activity>
-        <!-- Don't delete the meta-data below.
-             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+
+        <!-- ───────────────────────────────── -->
+        <!-- FLUTTER BACKGROUND SERVICE -->
+        <!-- ───────────────────────────────── -->
+
+        <service
+            android:name="id.flutter.flutter_background_service.BackgroundService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+
+        <!-- ───────────────────────────────── -->
+        <!-- AUTO START ON BOOT -->
+        <!-- ───────────────────────────────── -->
+
+        <receiver
+            android:name="id.flutter.flutter_background_service.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action
+                    android:name="android.intent.action.BOOT_COMPLETED" />
+
+                <action
+                    android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+
+            </intent-filter>
+        </receiver>
+
+        <!-- ───────────────────────────────── -->
+        <!-- FLUTTER -->
+        <!-- ───────────────────────────────── -->
+
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-    </application>
-    <!-- Required to query activities that can process text, see:
-         https://developer.android.com/training/package-visibility and
-         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
 
-         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    </application>
+
+    <!-- ───────────────────────────────────── -->
+    <!-- QUERIES -->
+    <!-- ───────────────────────────────────── -->
+
     <queries>
+
         <intent>
-            <action android:name="android.intent.action.PROCESS_TEXT"/>
-            <data android:mimeType="text/plain"/>
+
+            <action
+                android:name="android.intent.action.PROCESS_TEXT" />
+
+            <data
+                android:mimeType="text/plain" />
+
         </intent>
+
     </queries>
 
-    <!-- Ubicación precisa -->
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
-
-<!-- Biometría -->
-<uses-permission android:name="android.permission.USE_BIOMETRIC" />
-<uses-permission android:name="android.permission.USE_FINGERPRINT" />
-
-<!-- Internet -->
-<uses-permission android:name="android.permission.INTERNET" />
-
-<!-- Estado de red (para detectar offline) -->
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>

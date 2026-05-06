@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../auth/providers/auth_provider.dart';
-import '../../../shared/widgets/app_scaffold.dart';
 import '../../auth/screens/login_screen.dart';
 
 class PerfilScreen extends ConsumerWidget {

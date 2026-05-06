@@ -6,16 +6,30 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/constants/api_constants.dart';
 
-final historialProvider = FutureProvider((ref) async {
-  final res = await ApiService.get(ApiConstants.historial);
-  return res.data['data'] as List;
+final historialProvider =
+    FutureProvider<List<dynamic>>((ref) async {
+
+  final res = await ApiService.get(
+    ApiConstants.historial,
+  );
+
+  return List<dynamic>.from(
+    res.data['data'] ?? [],
+  );
 });
 
-final resumenProvider = FutureProvider((ref) async {
-  final res = await ApiService.get(ApiConstants.resumen);
-  return res.data;
-});
 
+final resumenProvider =
+    FutureProvider<Map<String, dynamic>>((ref) async {
+
+  final res = await ApiService.get(
+    ApiConstants.resumen,
+  );
+
+  return Map<String, dynamic>.from(
+    res.data ?? {},
+  );
+});
 class HistorialScreen extends ConsumerWidget {
   const HistorialScreen({super.key});
 

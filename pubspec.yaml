@@ -1,49 +1,116 @@
 name: asistencia_med
-description: Control de asistencias médicas
+
+description: Sistema de control de asistencia médica hospitalaria
+
 publish_to: 'none'
+
 version: 1.0.0+1
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
+
   flutter:
     sdk: flutter
 
-  # HTTP y estado
-  dio: ^5.4.0                          # Cliente HTTP
-  flutter_riverpod: ^2.5.1             # Manejo de estado
-  shared_preferences: ^2.2.2           # Guardar token local
+  # ─────────────────────────────────────────────
+  # HTTP / API
+  # ─────────────────────────────────────────────
 
-  # Localización y mapas
-  geolocator: ^11.0.0                  # GPS
-  permission_handler: ^11.3.0          # Permisos
-  flutter_map: ^6.1.0                  # Mapa OpenStreetMap (sin API key)
-  latlong2: ^0.9.0                     # Coordenadas
+  dio: ^5.4.0
 
-  # Biometría
-  local_auth: ^2.2.0                   # Huella digital
+  # ─────────────────────────────────────────────
+  # STATE MANAGEMENT
+  # ─────────────────────────────────────────────
 
-  # Almacenamiento offline
-  sqflite: ^2.3.2                      # SQLite local
+  flutter_riverpod: ^2.5.1
+
+  # ─────────────────────────────────────────────
+  # STORAGE
+  # ─────────────────────────────────────────────
+
+  shared_preferences: ^2.2.2
+
+  flutter_secure_storage: ^9.0.0
+
+  sqflite: ^2.3.2
+
   path: ^1.9.0
 
-  # Device info
-  device_info_plus: ^10.1.0            # Modelo, fabricante, etc.
-  uuid: ^4.3.3                         # Generar device_id único
+  # ─────────────────────────────────────────────
+  # GPS / LOCATION
+  # ─────────────────────────────────────────────
 
+  geolocator: ^11.0.0
+
+  permission_handler: ^11.3.0
+
+  flutter_map: ^6.1.0
+
+  latlong2: ^0.9.0
+
+  # ─────────────────────────────────────────────
+  # FOREGROUND / BACKGROUND
+  # ─────────────────────────────────────────────
+
+  flutter_background_service: ^5.0.5
+
+  flutter_background_service_android: ^6.2.2
+
+  workmanager: ^0.5.2
+
+  # ─────────────────────────────────────────────
+  # BIOMETRÍA
+  # ─────────────────────────────────────────────
+
+  local_auth: ^2.2.0
+
+  # ─────────────────────────────────────────────
+  # DEVICE INFO
+  # ─────────────────────────────────────────────
+
+  device_info_plus: ^10.1.0
+
+  android_id: ^0.4.0
+
+  package_info_plus: ^8.0.0
+
+  battery_plus: ^6.0.2
+
+  uuid: ^4.3.3
+
+  # ─────────────────────────────────────────────
+  # SEGURIDAD
+  # ─────────────────────────────────────────────
+
+  root_jailbreak_sniffer: ^1.0.0
+
+  connectivity_plus: ^6.0.3
+
+  # ─────────────────────────────────────────────
   # UI
-  flutter_secure_storage: ^9.0.0       # Guardar token seguro
-  intl: ^0.19.0                        # Formato fechas
-  shimmer: ^3.0.0                      # Loading skeletons
-  connectivity_plus: ^6.0.3            # Detectar internet
+  # ─────────────────────────────────────────────
+
+  intl: ^0.19.0
+
+  shimmer: ^3.0.0
+
+  cupertino_icons: ^1.0.8
 
 dev_dependencies:
+
   flutter_test:
     sdk: flutter
+
   flutter_lints: ^3.0.0
+  flutter_background_service: ^5.0.6
+
+flutter_background_service_android: ^6.2.2
 
 flutter:
+
   uses-material-design: true
+
   assets:
     - assets/images/

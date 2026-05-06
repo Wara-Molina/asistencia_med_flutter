@@ -1,52 +1,105 @@
-// lib/core/constants/app_colors.dart
-
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Primarios azules
-  static const Color primary900 = Color(0xFF042C53);
-  static const Color primary800 = Color(0xFF0C447C);
-  static const Color primary700 = Color(0xFF0d2d5e);
-  static const Color primary600 = Color(0xFF185FA5);
-  static const Color primary500 = Color(0xFF1a4a8a);
-  static const Color primary400 = Color(0xFF378ADD);
-  static const Color primary300 = Color(0xFF4da6ff);
-  static const Color primary200 = Color(0xFF85B7EB);
-  static const Color primary100 = Color(0xFFB5D4F4);
-  static const Color primary50  = Color(0xFFE6F1FB);
-  
-  // Superficie
-  static const Color background  = Color(0xFFF0F6FF);
-  static const Color surface     = Color(0xFFFFFFFF);
-  static const Color surfaceBorder = Color(0xFFC8DFF5);
 
-  // Estados
-  static const Color success     = Color(0xFF22a855);
-  static const Color successBg   = Color(0xFFe6f5ec);
-  static const Color successBorder = Color(0xFFa8dbb8);
+  // ─────────────────────────────────────────
+  // PRIMARY
+  // ─────────────────────────────────────────
 
-  static const Color error       = Color(0xFFef4444);
-  static const Color errorBg     = Color(0xFFfee2e2);
-  static const Color errorBorder = Color(0xFFfca5a5);
+  static const primary50 =
+      Color(0xFFE3F2FD);
 
-  static const Color warning     = Color(0xFFEF9F27);
-  static const Color warningBg   = Color(0xFFFAEEDA);
+  static const primary300 =
+      Color(0xFF64B5F6);
 
-  // Texto
-  static const Color textPrimary   = Color(0xFF0d2d5e);
-  static const Color textSecondary = Color(0xFF5a8fc0);
-  static const Color textMuted     = Color(0xFF7a9fc0);
+  static const primary400 =
+      Color(0xFF42A5F5);
 
-  // Gradiente header
-  static const LinearGradient headerGradient = LinearGradient(
+  static const primary500 =
+      Color(0xFF2196F3);
+
+  static const primary700 =
+      Color(0xFF1976D2);
+
+  // ─────────────────────────────────────────
+  // BACKGROUND
+  // ─────────────────────────────────────────
+
+  static const background =
+      Color(0xFFF5F7FB);
+
+  static const surface =
+      Colors.white;
+
+  static const surfaceBorder =
+      Color(0xFFE5E7EB);
+
+  // ─────────────────────────────────────────
+  // TEXT
+  // ─────────────────────────────────────────
+
+  static const textPrimary =
+      Color(0xFF111827);
+
+  static const textSecondary =
+      Color(0xFF4B5563);
+
+  static const textMuted =
+      Color(0xFF9CA3AF);
+
+  // ─────────────────────────────────────────
+  // SUCCESS
+  // ─────────────────────────────────────────
+
+  static const success =
+      Color(0xFF16A34A);
+
+  static const successBg =
+      Color(0xFFDCFCE7);
+
+  // ─────────────────────────────────────────
+  // WARNING
+  // ─────────────────────────────────────────
+
+  static const warning =
+      Color(0xFFF59E0B);
+
+  // ─────────────────────────────────────────
+  // ERROR
+  // ─────────────────────────────────────────
+
+  static const error =
+      Color(0xFFDC2626);
+
+  static const errorBg =
+      Color(0xFFFEE2E2);
+
+  static const errorBorder =
+      Color(0xFFFCA5A5);
+
+  // ─────────────────────────────────────────
+  // BUTTONS
+  // ─────────────────────────────────────────
+
+  static const buttonDisabled =
+      Color(0xFFCBD5E1);
+
+  // ─────────────────────────────────────────
+  // GRADIENTS
+  // ─────────────────────────────────────────
+
+  static const headerGradient =
+      LinearGradient(
+
     begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFF1a4a8a), Color(0xFF0d2d5e)],
-  );
 
-  static const LinearGradient buttonGradient = LinearGradient(
-    begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF1a6abf), Color(0xFF0d4a99)],
+
+    colors: [
+
+      primary700,
+
+      primary500,
+    ],
   );
 }

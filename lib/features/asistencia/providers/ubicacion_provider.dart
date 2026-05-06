@@ -1,102 +1,568 @@
- // lib/features/asistencia/providers/ubicacion_provider.dart
+// lib/features/asistencia/providers/ubicacion_provider.dart
+
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
-enum UbicacionEstado { inicial, cargando, ok, fuera, sinPermiso, error }
+import '../../../core/constants/api_constants.dart';
 
-class UbicacionState {
-  final UbicacionEstado estado;
-  final double? lat;
-  final double? lng;
-  final double? accuracy;
-  final String mensaje;
+// ─────────────────────────────────────────────
+// ESTADOS
+// ─────────────────────────────────────────────
 
-  const UbicacionState({
-    this.estado = UbicacionEstado.inicial,
-    this.lat,
-    this.lng,
-    this.accuracy,
-    this.mensaje = '',
-  });
+enum UbicacionEstado {
 
-  bool get dentroPerimetro => estado == UbicacionEstado.ok;
+  inicial,
+
+  cargando,
+
+  ok,
+
+  fuera,
+
+  sinPermiso,
+
+  gpsDesactivado,
+
+  precisionBaja,
+
+  mockLocation,
+
+  error,
 }
 
-class UbicacionNotifier extends StateNotifier<UbicacionState> {
-  UbicacionNotifier() : super(const UbicacionState());
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
 
-  // Configuración del perímetro (se establece desde la pantalla)
+class UbicacionState {
+
+  final UbicacionEstado estado;
+
+  final double? lat;
+
+  final double? lng;
+
+  final double? accuracy;
+
+  final double? velocidad;
+
+  final double? altitud;
+
+  final bool gpsActivo;
+
+  final bool mockLocation;
+
+  final bool dentroPerimetro;
+
+  final String mensaje;
+
+  final DateTime? actualizadoEn;
+
+  const UbicacionState({
+
+    this.estado = UbicacionEstado.inicial,
+
+    this.lat,
+
+    this.lng,
+
+    this.accuracy,
+
+    this.velocidad,
+
+    this.altitud,
+
+    this.gpsActivo = false,
+
+    this.mockLocation = false,
+
+    this.dentroPerimetro = false,
+
+    this.mensaje = '',
+
+    this.actualizadoEn,
+  });
+
+  UbicacionState copyWith({
+
+    UbicacionEstado? estado,
+
+    double? lat,
+
+    double? lng,
+
+    double? accuracy,
+
+    double? velocidad,
+
+    double? altitud,
+
+    bool? gpsActivo,
+
+    bool? mockLocation,
+
+    bool? dentroPerimetro,
+
+    String? mensaje,
+
+    DateTime? actualizadoEn,
+
+  }) {
+
+    return UbicacionState(
+
+      estado:
+          estado ?? this.estado,
+
+      lat:
+          lat ?? this.lat,
+
+      lng:
+          lng ?? this.lng,
+
+      accuracy:
+          accuracy ?? this.accuracy,
+
+      velocidad:
+          velocidad ?? this.velocidad,
+
+      altitud:
+          altitud ?? this.altitud,
+
+      gpsActivo:
+          gpsActivo ?? this.gpsActivo,
+
+      mockLocation:
+          mockLocation ?? this.mockLocation,
+
+      dentroPerimetro:
+          dentroPerimetro
+              ?? this.dentroPerimetro,
+
+      mensaje:
+          mensaje ?? this.mensaje,
+
+      actualizadoEn:
+          actualizadoEn
+              ?? this.actualizadoEn,
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// NOTIFIER
+// ─────────────────────────────────────────────
+
+class UbicacionNotifier
+    extends StateNotifier<UbicacionState> {
+
+  UbicacionNotifier()
+      : super(const UbicacionState());
+
+  StreamSubscription<Position>? _positionSub;
+
+  // ───────────────────────────────────────────
+  // CONFIG PERÍMETRO
+  // ───────────────────────────────────────────
+
   double? _latCentro;
+
   double? _lngCentro;
+
   double? _radioMetros;
 
-  void configurarPerimetro(double lat, double lng, double radio) {
+  void configurarPerimetro({
+
+    required double lat,
+
+    required double lng,
+
+    required double radio,
+
+  }) {
+
     _latCentro = lat;
+
     _lngCentro = lng;
+
     _radioMetros = radio;
   }
 
+  // ───────────────────────────────────────────
+  // VERIFICAR
+  // ───────────────────────────────────────────
+
   Future<void> verificar() async {
-    state = const UbicacionState(estado: UbicacionEstado.cargando, mensaje: 'Obteniendo ubicación...');
+
+    state = state.copyWith(
+
+      estado: UbicacionEstado.cargando,
+
+      mensaje: 'Verificando ubicación...',
+    );
 
     try {
-      // Verificar permisos
-      LocationPermission permiso = await Geolocator.checkPermission();
-      if (permiso == LocationPermission.denied) {
-        permiso = await Geolocator.requestPermission();
-      }
-      if (permiso == LocationPermission.denied || permiso == LocationPermission.deniedForever) {
-        state = const UbicacionState(
-          estado: UbicacionEstado.sinPermiso,
-          mensaje: 'Permiso de ubicación requerido',
+
+      // ───────────────────────────────────────
+      // GPS activo
+      // ───────────────────────────────────────
+
+      final gpsActivo =
+          await Geolocator
+              .isLocationServiceEnabled();
+
+      if (!gpsActivo) {
+
+        state = state.copyWith(
+
+          estado:
+              UbicacionEstado.gpsDesactivado,
+
+          gpsActivo: false,
+
+          mensaje:
+              'GPS desactivado',
         );
+
         return;
       }
 
-      // Obtener posición actual
-      final pos = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.medium,
-        timeLimit: const Duration(seconds: 10),
+      // ───────────────────────────────────────
+      // Permisos
+      // ───────────────────────────────────────
+
+      var permiso =
+          await Geolocator
+              .checkPermission();
+
+      if (
+          permiso ==
+          LocationPermission.denied
+      ) {
+
+        permiso =
+            await Geolocator
+                .requestPermission();
+      }
+
+      if (
+
+          permiso ==
+              LocationPermission.denied ||
+
+          permiso ==
+              LocationPermission.deniedForever
+
+      ) {
+
+        state = state.copyWith(
+
+          estado:
+              UbicacionEstado.sinPermiso,
+
+          mensaje:
+              'Permiso de ubicación requerido',
+        );
+
+        return;
+      }
+
+      // ───────────────────────────────────────
+      // Posición actual
+      // ───────────────────────────────────────
+
+      final pos =
+          await Geolocator
+              .getCurrentPosition(
+
+        desiredAccuracy:
+            LocationAccuracy.best,
+
+        timeLimit:
+            const Duration(seconds: 15),
       );
 
-      // Validar perímetro si está configurado
-      if (_latCentro == null || _lngCentro == null || _radioMetros == null) {
-        state = UbicacionState(
-          estado: UbicacionEstado.inicial,
+      // ───────────────────────────────────────
+      // Mock location
+      // ───────────────────────────────────────
+
+      final esMock =
+          pos.isMocked;
+
+      if (esMock) {
+
+        state = state.copyWith(
+
+          estado:
+              UbicacionEstado.mockLocation,
+
+          mockLocation: true,
+
+          mensaje:
+              'Ubicación simulada detectada',
+        );
+
+        return;
+      }
+
+      // ───────────────────────────────────────
+      // Precisión
+      // ───────────────────────────────────────
+
+      final precisionOk =
+          pos.accuracy <=
+          ApiConstants
+              .maxGpsAccuracyMeters;
+
+      if (!precisionOk) {
+
+        state = state.copyWith(
+
+          estado:
+              UbicacionEstado.precisionBaja,
+
           lat: pos.latitude,
+
           lng: pos.longitude,
+
           accuracy: pos.accuracy,
-          mensaje: 'Esperando configuración del perímetro...',
+
+          velocidad: pos.speed,
+
+          altitud: pos.altitude,
+
+          gpsActivo: true,
+
+          mockLocation: false,
+
+          mensaje:
+              'Precisión baja: '
+              '${pos.accuracy.toStringAsFixed(0)}m',
         );
+
         return;
       }
 
-      // Calcular distancia al centro del perímetro
-      final distancia = Geolocator.distanceBetween(
-        pos.latitude, pos.longitude,
-        _latCentro!, _lngCentro!,
+      // ───────────────────────────────────────
+      // Validar perímetro
+      // ───────────────────────────────────────
+
+      bool dentro = false;
+
+      if (
+
+          _latCentro != null &&
+          _lngCentro != null &&
+          _radioMetros != null
+
+      ) {
+
+        final distancia =
+            Geolocator.distanceBetween(
+
+          pos.latitude,
+          pos.longitude,
+
+          _latCentro!,
+          _lngCentro!,
+        );
+
+        dentro =
+            distancia <= _radioMetros!;
+      }
+
+      // ───────────────────────────────────────
+      // ACTUALIZAR STATE
+      // ───────────────────────────────────────
+
+      state = state.copyWith(
+
+        estado:
+            dentro
+                ? UbicacionEstado.ok
+                : UbicacionEstado.fuera,
+
+        lat:
+            pos.latitude,
+
+        lng:
+            pos.longitude,
+
+        accuracy:
+            pos.accuracy,
+
+        velocidad:
+            pos.speed,
+
+        altitud:
+            pos.altitude,
+
+        gpsActivo: true,
+
+        mockLocation: false,
+
+        dentroPerimetro:
+            dentro,
+
+        actualizadoEn:
+            DateTime.now(),
+
+        mensaje:
+            dentro
+
+                ? 'Dentro del área permitida'
+
+                : 'Fuera del perímetro',
       );
 
-      final dentro = distancia <= _radioMetros! && pos.accuracy <= 20;
-
-      state = UbicacionState(
-        estado: dentro ? UbicacionEstado.ok : UbicacionEstado.fuera,
-        lat: pos.latitude,
-        lng: pos.longitude,
-        accuracy: pos.accuracy,
-        mensaje: dentro
-            ? 'Dentro del perímetro · Precisión ${pos.accuracy.toStringAsFixed(0)}m'
-            : 'Fuera del perímetro · ${distancia.toStringAsFixed(0)}m del aula',
-      );
     } catch (e) {
-      state = UbicacionState(
-        estado: UbicacionEstado.error,
-        mensaje: 'Error al obtener ubicación: ${e.toString()}',
+
+      state = state.copyWith(
+
+        estado:
+            UbicacionEstado.error,
+
+        mensaje:
+            'Error GPS: ${e.toString()}',
       );
     }
   }
+
+  // ───────────────────────────────────────────
+  // STREAM CONTINUO
+  // ───────────────────────────────────────────
+
+  Future<void> iniciarTracking() async {
+
+    await detenerTracking();
+
+    _positionSub =
+        Geolocator
+            .getPositionStream(
+
+      locationSettings:
+
+          const LocationSettings(
+
+        accuracy:
+            LocationAccuracy.best,
+
+        distanceFilter: 5,
+      ),
+
+    ).listen((pos) {
+
+      final dentro =
+          _validarPerimetro(
+            pos.latitude,
+            pos.longitude,
+          );
+
+      state = state.copyWith(
+
+        estado:
+            dentro
+                ? UbicacionEstado.ok
+                : UbicacionEstado.fuera,
+
+        lat:
+            pos.latitude,
+
+        lng:
+            pos.longitude,
+
+        accuracy:
+            pos.accuracy,
+
+        velocidad:
+            pos.speed,
+
+        altitud:
+            pos.altitude,
+
+        gpsActivo: true,
+
+        mockLocation:
+            pos.isMocked,
+
+        dentroPerimetro:
+            dentro,
+
+        actualizadoEn:
+            DateTime.now(),
+
+        mensaje:
+            dentro
+                ? 'Tracking activo'
+                : 'Fuera del perímetro',
+      );
+    });
+  }
+
+  // ───────────────────────────────────────────
+  // DETENER TRACKING
+  // ───────────────────────────────────────────
+
+  Future<void> detenerTracking() async {
+
+    await _positionSub?.cancel();
+
+    _positionSub = null;
+  }
+
+  // ───────────────────────────────────────────
+  // VALIDAR PERÍMETRO
+  // ───────────────────────────────────────────
+
+  bool _validarPerimetro(
+    double lat,
+    double lng,
+  ) {
+
+    if (
+
+        _latCentro == null ||
+        _lngCentro == null ||
+        _radioMetros == null
+
+    ) {
+
+      return false;
+    }
+
+    final distancia =
+        Geolocator.distanceBetween(
+
+      lat,
+      lng,
+
+      _latCentro!,
+      _lngCentro!,
+    );
+
+    return distancia <= _radioMetros!;
+  }
+
+  @override
+  void dispose() {
+
+    _positionSub?.cancel();
+
+    super.dispose();
+  }
 }
 
-final ubicacionProvider = StateNotifierProvider<UbicacionNotifier, UbicacionState>(
-  (ref) => UbicacionNotifier(),
-);
+// ─────────────────────────────────────────────
+// PROVIDER
+// ─────────────────────────────────────────────
+
+final ubicacionProvider =
+    StateNotifierProvider<
+      UbicacionNotifier,
+      UbicacionState
+    >((ref) {
+
+  return UbicacionNotifier();
+});

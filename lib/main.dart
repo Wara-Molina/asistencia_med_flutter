@@ -3,20 +3,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/services/background_service.dart';
 import 'core/services/api_service.dart';
+import 'core/services/offline_db_service.dart';
+
 import 'app.dart';
 
-void main() async {
+Future<void> main() async {
+
   WidgetsFlutterBinding.ensureInitialized();
 
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // Solo vertical
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
 
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-  ));
+  // Status bar
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+    ),
+  );
 
+  // Init API
   await ApiService.init();
 
-  runApp(const ProviderScope(child: AsistenciaApp()));
+  // Init SQLite
+  await OfflineDbService.db;
+await BackgroundService.initialize();
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
 }
