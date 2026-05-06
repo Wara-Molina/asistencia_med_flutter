@@ -1,0 +1,49 @@
+name: asistencia_med
+description: Control de asistencias médicas
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP y estado
+  dio: ^5.4.0                          # Cliente HTTP
+  flutter_riverpod: ^2.5.1             # Manejo de estado
+  shared_preferences: ^2.2.2           # Guardar token local
+
+  # Localización y mapas
+  geolocator: ^11.0.0                  # GPS
+  permission_handler: ^11.3.0          # Permisos
+  flutter_map: ^6.1.0                  # Mapa OpenStreetMap (sin API key)
+  latlong2: ^0.9.0                     # Coordenadas
+
+  # Biometría
+  local_auth: ^2.2.0                   # Huella digital
+
+  # Almacenamiento offline
+  sqflite: ^2.3.2                      # SQLite local
+  path: ^1.9.0
+
+  # Device info
+  device_info_plus: ^10.1.0            # Modelo, fabricante, etc.
+  uuid: ^4.3.3                         # Generar device_id único
+
+  # UI
+  flutter_secure_storage: ^9.0.0       # Guardar token seguro
+  intl: ^0.19.0                        # Formato fechas
+  shimmer: ^3.0.0                      # Loading skeletons
+  connectivity_plus: ^6.0.3            # Detectar internet
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

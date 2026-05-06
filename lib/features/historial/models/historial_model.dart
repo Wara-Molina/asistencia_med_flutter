@@ -1,0 +1,1 @@
+// lib/historial/models/historial_model.dart
